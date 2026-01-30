@@ -1,0 +1,214 @@
+# 📄 Smart Document Q&A System
+
+An intelligent document question-answering system built with RAG (Retrieval Augmented Generation) that allows users to upload PDF documents and interact with them through natural language conversations.
+
+![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)
+![LangChain](https://img.shields.io/badge/LangChain-0.1+-green.svg)
+
+## 🌟 Features
+
+- **📤 PDF Upload**: Support for any PDF document up to 200MB
+- **🧠 Intelligent Q&A**: Ask questions and get accurate answers from your documents
+- **💬 Chat Interface**: Conversational interface with full chat history
+- **📚 Source Citations**: View the exact document excerpts used to generate answers
+- **⚡ Fast Processing**: Efficient document chunking and embedding generation
+- **🎨 Modern UI**: Clean, intuitive interface built with Streamlit
+
+## 🎬 Demo
+
+### Main Interface
+
+![Main Interface](screenshots/demo1.png)
+_Upload a PDF and start asking questions immediately_
+
+### Detailed Answers with Sources
+
+![Q&A with Sources](screenshots/demo2.png)
+_Get comprehensive answers with citations from the document_
+
+### Chat History
+
+![Chat History](screenshots/demo3.png)
+_Maintain context across multiple questions_
+
+## 🛠️ Technologies Used
+
+- **[Streamlit](https://streamlit.io/)**: Web interface
+- **[LangChain](https://python.langchain.com/)**: RAG pipeline and document processing
+- **[Groq](https://groq.com/)**: Fast LLM inference (Llama 3.3 70B)
+- **[ChromaDB](https://www.trychroma.com/)**: Vector database for embeddings
+- **[HuggingFace](https://huggingface.co/)**: Sentence transformers for embeddings (all-MiniLM-L6-v2)
+- **[PyPDF](https://pypdf.readthedocs.io/)**: PDF parsing
+
+## 📋 How It Works
+
+1. **Document Processing**: PDF is loaded and split into manageable chunks (1500 chars with 300 char overlap)
+2. **Embedding Generation**: Each chunk is converted into vector embeddings using sentence transformers
+3. **Vector Storage**: Embeddings are stored in ChromaDB for efficient retrieval
+4. **Question Answering**: When a question is asked:
+   - The question is embedded and the top 5 similar document chunks are retrieved
+   - Retrieved context is sent to the LLM (Groq/Llama 3.3 70B)
+   - LLM generates a detailed answer based on the context
+5. **Source Display**: Original document excerpts are shown for transparency
+
+## 🚀 Installation
+
+### Prerequisites
+
+- Python 3.8 or higher
+- Groq API key (free at [console.groq.com](https://console.groq.com))
+
+### Steps
+
+1. **Clone the repository**
+
+```bash
+git clone https://github.com/yourusername/document-qa-rag.git
+cd document-qa-rag
+```
+
+2. **Create virtual environment**
+
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
+
+3. **Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+4. **Set up environment variables**
+
+Create a `.env` file in the project root:
+
+```
+OPENAI_API_KEY=your_groq_api_key_here
+```
+
+5. **Run the application**
+
+```bash
+streamlit run app.py
+```
+
+The app will open in your browser at `http://localhost:8501`
+
+## 📖 Usage
+
+1. **Upload a PDF**: Click "Choose a PDF file" and select your document
+2. **Process**: Click "⚙️ Process Document" and wait for embeddings to be created
+3. **Ask Questions**: Type your questions in the chat input at the bottom
+4. **View Sources**: Expand "📚 View Source Excerpts" to see where answers came from
+5. **Continue Chatting**: Ask follow-up questions - the system maintains context
+
+### Example Questions
+
+Try asking questions like:
+
+- "What is this document about?"
+- "Summarize the main points"
+- "What are the key findings?"
+- "Explain [specific concept] mentioned in the document"
+
+## 📁 Project Structure
+
+```
+document-qa-rag/
+├── app.py                      # Main Streamlit application
+├── requirements.txt            # Python dependencies
+├── .env                        # Environment variables (not in git)
+├── .gitignore                 # Git ignore file
+├── README.md                   # Project documentation
+├── LICENSE                     # MIT License
+├── screenshots/                # Demo screenshots
+│   ├── demo1.png
+│   ├── demo2.png
+│   └── demo3.png
+└── utils/
+    ├── __init__.py
+    ├── document_processor.py   # PDF processing and chunking
+    ├── vector_store.py         # Embedding generation and storage
+    └── qa_chain.py             # Question-answering logic
+```
+
+## 🔧 Configuration
+
+You can customize the following parameters in the code:
+
+**Document Processing** (`document_processor.py`):
+
+- `chunk_size=1500` - Size of text chunks
+- `chunk_overlap=300` - Overlap between chunks
+
+**Retrieval** (`qa_chain.py`):
+
+- `search_kwargs={"k": 5}` - Number of chunks to retrieve
+- `model="llama-3.3-70b-versatile"` - LLM model
+- `temperature=0` - Response randomness (0 = deterministic)
+
+**Embeddings** (`vector_store.py`):
+
+- `model_name="sentence-transformers/all-MiniLM-L6-v2"` - Embedding model
+
+## 🎯 Future Enhancements
+
+- [ ] Support for multiple file formats (DOCX, TXT, PPTX)
+- [ ] Multi-document chat (query across multiple PDFs simultaneously)
+- [ ] Export chat history as PDF or text
+- [ ] Advanced filtering and search within documents
+- [ ] User authentication and document management
+- [ ] Cloud deployment (Streamlit Cloud, Heroku, or AWS)
+- [ ] Conversation memory across sessions
+- [ ] Custom fine-tuned embeddings for domain-specific documents
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👤 Author
+
+**Your Name**
+
+- GitHub: [@garv-bit](https://github.com/garv-bit)
+- LinkedIn: [Garv Patel](https://www.linkedin.com/in/garv-patel-08b745287/)
+- Portfolio: [garvpatel.vercel.app](https://garvpatel.vercel.app/)
+
+## 🙏 Acknowledgments
+
+- Built as a portfolio project to demonstrate RAG implementation and full-stack AI application development
+- Inspired by modern document intelligence systems
+- Thanks to the open-source community for amazing tools and libraries
+- Special thanks to Anthropic Claude for assistance in development
+
+## 📊 Performance Notes
+
+- **Processing Speed**: ~1-2 minutes for a 20-page PDF
+- **Query Speed**: ~1-3 seconds per question
+- **Accuracy**: Depends on document quality and question specificity
+- **Best Results**: Technical documents, research papers, reports, manuals
+
+## 🐛 Known Issues
+
+- Very large PDFs (>100 pages) may take longer to process
+- Scanned PDFs without text layer may not work well
+- Complex tables and figures may not be fully captured in text chunks
+
+---
+
+⭐ If you found this project helpful, please consider giving it a star on GitHub!
+
+**Built with ❤️ using Streamlit, LangChain, and Groq**
